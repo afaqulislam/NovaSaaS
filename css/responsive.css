@@ -1,0 +1,94 @@
+/* ── Universal Responsive Fixes ── */
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: hidden; scroll-behavior: smooth; }
+body { overflow-x: hidden; width: 100%; -webkit-font-smoothing: antialiased; }
+img, video, iframe { max-width: 100%; height: auto; display: block; }
+a, button, input, select { min-height: 44px; touch-action: manipulation; }
+
+/* ── Mobile Base & 320px Optimization ── */
+@media (max-width: 479px) {
+  :root {
+    --space-16: 3rem;
+    --space-20: 3.5rem;
+    --space-24: 4rem;
+  }
+  
+  .container { padding: 0 var(--space-4); }
+  
+  .hero h1 { font-size: var(--text-4xl); line-height: 1.1; letter-spacing: -0.02em; }
+  .hero p { font-size: var(--text-base); }
+  .hero-cta { flex-direction: column; width: 100%; }
+  .btn { width: 100%; justify-content: center; }
+  
+  .section-header h2 { font-size: var(--text-3xl); }
+  
+  .grid { grid-template-columns: 1fr !important; gap: var(--space-6); }
+  
+  .pricing-grid { 
+    grid-template-columns: 1fr !important; 
+    max-width: 320px; 
+    margin: 0 auto; 
+    gap: var(--space-10);
+  }
+  
+  .pricing-card.featured { transform: none; order: -1; }
+  
+  .footer-grid { grid-template-columns: 1fr !important; text-align: left; gap: var(--space-10); }
+  .footer-brand { margin-bottom: var(--space-4); }
+  .footer-links h4 { margin-bottom: var(--space-4); font-size: var(--text-base); }
+  .footer-bottom { 
+    flex-direction: column; 
+    gap: var(--space-6); 
+    text-align: center; 
+    align-items: center;
+    padding-top: var(--space-10);
+  }
+  .footer-legal { flex-direction: column; gap: var(--space-4); text-align: center; }
+}
+
+/* ── Specific 320px Fixes ── */
+@media (max-width: 340px) {
+  .hero h1 { font-size: var(--text-3xl); }
+  .pricing-card { padding: var(--space-4); }
+  .price-amount { font-size: var(--text-4xl); }
+}
+
+/* ── Tablet Fixes (768px target) ── */
+@media (min-width: 480px) and (max-width: 767px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr) !important; }
+  .pricing-grid { grid-template-columns: 1fr !important; max-width: 400px; margin: 0 auto; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .container { padding: 0 var(--space-8); }
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr) !important; }
+  .pricing-grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+  .hero h1 { font-size: var(--text-5xl); }
+  .pricing-card { padding: var(--space-4); }
+  .price-amount { font-size: var(--text-4xl); }
+}
+
+/* ── Laptop/Desktop Small (1024px target) ── */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .container { max-width: 960px; }
+  .hero h1 { font-size: var(--text-6xl); }
+}
+
+/* ── Desktop Large (1440px target) ── */
+@media (min-width: 1440px) {
+  .container { max-width: 1280px; }
+  .hero h1 { font-size: var(--text-6xl); }
+  section { padding: var(--space-24) 0; }
+}
+
+/* ── Navigation Responsive ── */
+@media (max-width: 1023px) {
+  .nav-cta { display: none; }
+  .navbar.scrolled .nav-links { background: white; }
+}
+
+/* ── Prevent Overflow-X ── */
+.hero-blob, .container, .grid, section {
+  max-width: 100vw;
+  overflow-x: clip; /* Modern alternative to hidden that works better with sticky */
+}

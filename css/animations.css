@@ -1,0 +1,46 @@
+/* Hero gradient blob */
+.hero-blob {
+  position: absolute;
+  width: clamp(300px, 60vw, 700px);
+  height: clamp(300px, 60vw, 700px);
+  background: radial-gradient(circle, var(--color-accent-glow) 0%, transparent 70%);
+  border-radius: 50%;
+  top: -20%;
+  right: -10%;
+  animation: blobFloat 8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(-20px, 20px) scale(1.05); }
+  66%       { transform: translate(20px, -10px) scale(0.97); }
+}
+
+/* Scroll reveal (only applied when JS is active) */
+.js-enabled [data-animate] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+.js-enabled [data-animate].visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered children */
+.js-enabled [data-animate]:nth-child(2) { transition-delay: 0.1s; }
+.js-enabled [data-animate]:nth-child(3) { transition-delay: 0.2s; }
+.js-enabled [data-animate]:nth-child(4) { transition-delay: 0.3s; }
+.js-enabled [data-animate]:nth-child(5) { transition-delay: 0.4s; }
+.js-enabled [data-animate]:nth-child(6) { transition-delay: 0.5s; }
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,176 @@
+/* ============================================================
+   NovaSaaS Design Tokens — Three-Layer Architecture
+   Layer 1: Primitives   (raw design values)
+   Layer 2: Semantic     (purpose-based aliases → primitives)
+   Layer 3: Component    (per-component tokens → semantic)
+   Per the `design-system` skill (token-architecture.md).
+   ============================================================ */
+
+/* ============================================================
+   === LAYER 1: PRIMITIVES ===
+   Raw values — change these rarely (foundational).
+   ============================================================ */
+:root {
+  /* --- Brand Color Scale: Slate (neutrals) --- */
+  --slate-50:  #F8FAFC;
+  --slate-100: #F1F5F9;
+  --slate-200: #E2E8F0;
+  --slate-300: #CBD5E1;
+  --slate-400: #94A3B8;
+  --slate-500: #64748B;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1E293B;
+  --slate-900: #0F172A;
+
+  /* --- Brand Color Scale: Indigo (accent) --- */
+  --indigo-50:  #EEF2FF;
+  --indigo-100: #E0E7FF;
+  --indigo-200: #C7D2FE;
+  --indigo-400: #818CF8;
+  --indigo-500: #5F63EA;   /* Electric Indigo — primary CTA (AA 4.71:1 on white) */
+  --indigo-600: #4F46E5;   /* hover state only */
+  --indigo-700: #4338CA;
+
+  /* --- Status Colors --- */
+  --amber-500: #F59E0B;    /* highlight — badges, stars */
+  --emerald-600: #10B981;  /* success — checkmarks */
+
+  /* --- Spacing Scale (4px base) --- */
+  --space-1:   0.25rem;
+  --space-2:   0.5rem;
+  --space-3:   0.75rem;
+  --space-4:   1rem;
+  --space-6:   1.5rem;
+  --space-8:   2rem;
+  --space-10:  2.5rem;
+  --space-12:  3rem;
+  --space-16:  4rem;
+  --space-20:  5rem;
+  --space-24:  6rem;
+
+  /* --- Typography Scale (fluid) --- */
+  --font-main: 'Inter', sans-serif;
+  --text-xs:   clamp(0.7rem,  1.5vw, 0.75rem);
+  --text-sm:   clamp(0.8rem,  2vw,   0.875rem);
+  --text-base: clamp(0.9rem,  2vw,   1rem);
+  --text-lg:   clamp(1rem,    2.5vw, 1.125rem);
+  --text-xl:   clamp(1.1rem,  3vw,   1.25rem);
+  --text-2xl:  clamp(1.3rem,  4vw,   1.5rem);
+  --text-3xl:  clamp(1.6rem,  5vw,   1.875rem);
+  --text-4xl:  clamp(2rem,    6vw,   2.25rem);
+  --text-5xl:  clamp(2.4rem,  7vw,   3rem);
+  --text-6xl:  clamp(2.8rem,  8vw,   3.75rem);
+
+  /* --- Font Weights --- */
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold: 600;
+  --fw-bold:    700;
+  --fw-black:   900;
+
+  /* --- Border Radius --- */
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* --- Motion / Duration --- */
+  --duration-fast:   0.15s;
+  --duration-normal: 0.25s;
+  --duration-slow:   0.4s;
+  --ease-standard: ease;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- Shadows (raw) --- */
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg:   0 10px 40px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-xl:   0 20px 60px rgba(0,0,0,0.16), 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* ============================================================
+   === LAYER 2: SEMANTIC ===
+   Purpose-based aliases → primitives.
+   Theme switching happens here.
+   ============================================================ */
+:root {
+  /* --- Background & Foreground --- */
+  --color-background:      var(--slate-50);
+  --color-foreground:      var(--slate-900);
+  --color-surface:         #FFFFFF;
+  --color-surface-alt:     var(--slate-100);
+
+  /* --- Brand Semantic --- */
+  --color-primary:         var(--slate-900);   /* Deep Navy — headers, dark sections */
+  --color-primary-foreground: #FFFFFF;
+
+  --color-accent:          var(--indigo-500);  /* CTAs, highlights */
+  --color-accent-hover:    var(--indigo-600);  /* hover states only */
+  --color-accent-foreground: #FFFFFF;
+  --color-accent-glow:     rgba(95, 99, 234, 0.25);
+
+  --color-highlight:       var(--amber-500);   /* badges, stars */
+  --color-success:         var(--emerald-600); /* checkmarks */
+
+  /* ---- Backwards-compatible aliases (existing usage) ---- */
+  --color-bg:              var(--color-background);
+  --color-bg-dark:         var(--slate-900);
+  --color-text-primary:    var(--slate-900);
+  --color-text-body:       var(--slate-600);
+  --color-text-muted:      var(--slate-500);   /* AA 4.76:1 on white */
+  --color-text-inverse:    var(--slate-50);
+  --color-border:          var(--slate-200);
+
+  /* --- Spacing semantics --- */
+  --spacing-page-x:        var(--space-6);
+  --spacing-section:       var(--space-20);
+  --spacing-component:     var(--space-4);
+
+  /* --- Focus ring (accessibility) --- */
+  --ring-width:  2px;
+  --ring-offset: 4px;
+  --ring-color:  var(--color-accent);
+
+  /* --- Transitions (semantic durations) --- */
+  --transition-fast:   var(--duration-fast) var(--ease-standard);
+  --transition-base:   var(--duration-normal) var(--ease-standard);
+  --transition-slow:   var(--duration-slow) var(--ease-standard);
+  --transition-spring: var(--duration-normal) var(--ease-spring);
+
+  /* --- Accent shadow (semantic) --- */
+  --shadow-accent: 0 8px 32px var(--color-accent-glow);
+}
+
+/* ============================================================
+   === LAYER 3: COMPONENT ===
+   Per-component tokens → semantic.
+   ============================================================ */
+:root {
+  /* --- Buttons --- */
+  --button-padding-x: var(--space-8);
+  --button-padding-y: var(--space-3);
+  --button-radius:    var(--radius-full);
+  --button-font-size: var(--text-base);
+  --button-font-weight: var(--fw-semibold);
+  --button-height:    48px;
+
+  --button-primary-bg:        var(--color-accent);
+  --button-primary-hover-bg:  var(--color-accent-hover);
+  --button-primary-fg:        var(--color-accent-foreground);
+
+  --button-outline-bg:        transparent;
+  --button-outline-fg:        var(--color-accent);
+  --button-outline-border:    2px solid var(--color-accent);
+  --button-outline-hover-bg:  var(--color-accent);
+  --button-outline-hover-fg:  var(--color-accent-foreground);
+
+  /* --- Cards --- */
+  --card-bg:       var(--color-surface);
+  --card-border:   var(--color-border);
+  --card-radius:   var(--radius-lg);
+  --card-padding:  var(--space-8);
+  --card-shadow:   var(--shadow-sm);
+  --card-shadow-hover: var(--shadow-lg);
+}

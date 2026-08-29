@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0F172A"/>
+  <rect width="1200" height="12" fill="#5F63EA"/>
+  <circle cx="600" cy="260" r="150" fill="rgba(95,99,234,0.15)"/>
+  <rect x="505" y="180" width="190" height="190" rx="45" fill="#5F63EA"/>
+  <path d="M548 300V230h24l32 42v-42h24v70h-24l-32-42v42h-24Z" fill="#FFFFFF"/>
+  <text x="600" y="490" font-family="Inter, Arial, sans-serif" font-size="76" font-weight="800" fill="#FFFFFF" text-anchor="middle">NovaSaaS</text>
+  <text x="600" y="545" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="500" fill="#94A3B8" text-anchor="middle">Scale your business with AI intelligence</text>
+</svg>

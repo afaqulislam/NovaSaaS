@@ -1,0 +1,53 @@
+section.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  padding-top: 120px;
+  overflow: hidden;
+  background: radial-gradient(circle at 10% 20%, rgba(95, 99, 234, 0.03) 0%, transparent 40%),
+              radial-gradient(circle at 90% 80%, rgba(245, 158, 11, 0.03) 0%, transparent 40%),
+              var(--color-bg);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  margin-bottom: var(--space-6);
+  color: var(--color-primary);
+  font-size: var(--text-6xl);
+  line-height: 1.1;
+  font-weight: var(--fw-black);
+  letter-spacing: -0.03em;
+}
+
+.hero p {
+  font-size: var(--text-xl);
+  color: var(--color-text-body);
+  margin-bottom: var(--space-10);
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-cta {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+}
+
+.trust-badge {
+  margin-top: var(--space-10);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-weight: var(--fw-medium);
+}
+
+.blob-container {
+  display: none !important; /* Replaced by hero-blob in animations.css */
+}
